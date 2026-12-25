@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Source Serif 4", "Noto Serif SC", Georgia, "Songti SC", serif;
+  --font-sans: "Manrope", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #fbf9f5;
+  --color-paper-deep: #f3efe6;
+  --color-paper-rule: #dfd8cb;
+  --color-ink: #1c1917;
+  --color-ink-muted: #57534e;
+  --color-ink-faint: #78716c;
+  --color-lapis: #1e3a5f;
+  --color-lapis-hover: #162b47;
+  --color-cinnabar: #9a3412;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: #dce6f2;
+    color: #0f2540;
+  }
+}
+
+.broadsheet-rule {
+  border-color: var(--color-paper-rule);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-prose {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  color: #292524;
+  max-width: 68ch;
+}
+
+.editorial-prose p + p {
+  margin-top: 1.35em;
+}
+
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 3.1em;
+  line-height: 0.85;
+  float: left;
+  padding-right: 0.14em;
+  padding-top: 0.08em;
+  color: #1e3a5f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

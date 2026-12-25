@@ -1,0 +1,6 @@
+{
+  "name": "经纬时讯 — 权威国内外行业新闻阅览台",
+  "description": "汇集中国官方权威媒体与国际顶级新闻机构的实时资讯目录，聚焦经济、民生、社会、科技、农业、能源六大板块，支持划词中文翻译与 Gemini 智能摘要。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
