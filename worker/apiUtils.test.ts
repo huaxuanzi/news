@@ -67,10 +67,10 @@ test('readJsonBody parses valid JSON objects and rejects invalid payloads', asyn
   }
 });
 
-test('getGeminiErrorMessage maps API errors to Cloudflare Pages guidance', () => {
+test('getGeminiErrorMessage maps API errors to Cloudflare Worker guidance', () => {
   const invalid = getGeminiErrorMessage(new Error('API_KEY_INVALID'));
   assert.equal(invalid.status, 400);
-  assert.match(invalid.message, /Cloudflare Pages/);
+  assert.match(invalid.message, /Cloudflare Worker/);
 
   const quota = getGeminiErrorMessage(new Error('429 RESOURCE_EXHAUSTED'));
   assert.equal(quota.status, 429);

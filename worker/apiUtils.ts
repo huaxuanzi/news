@@ -1,17 +1,19 @@
 import { GoogleGenAI } from '@google/genai';
-import type { NewsSector } from '../../src/types/news.ts';
-import { extractParagraphsFromHtml } from '../../src/utils/rssParser.ts';
+import type { NewsSector } from '../src/types/news.ts';
+import { extractParagraphsFromHtml } from '../src/utils/rssParser.ts';
 
-export interface PagesEnv {
-  GEMINI_API_KEY?: string;
+export interface AssetFetcher {
+  fetch(input: Request | URL | string, init?: RequestInit): Promise<Response>;
 }
 
-export interface PagesContext<E = PagesEnv> {
-  request: Request;
-  env: E;
-  params: Record<string, string | string[]>;
-  waitUntil?: (promise: Promise<unknown>) => void;
-  next?: (input?: Request | string, init?: RequestInit) => Promise<Response>;
+export interface WorkerEnv {
+  GEMINI_API_KEY?: string;
+  ASSETS: AssetFetcher;
+}
+
+export interface WorkerExecutionContext {
+  waitUntil(promise: Promise<unknown>): void;
+  passThroughOnException?: () => void;
 }
 
 const USER_AGENT =
@@ -129,13 +131,11 @@ export function isSafePublicUrl(rawUrl: string): boolean {
       return false;
     }
 
-    // Block IPv4-mapped IPv6 loopback/private addresses (e.g., ::ffff:127.0.0.1)
     if (host.startsWith('::ffff:')) {
       const mapped = host.slice('::ffff:'.length);
       if (isPrivateIpv4(mapped)) {
         return false;
       }
-      // Also guard hex-encoded IPv4-mapped form (e.g., ::ffff:7f00:1)
       const hexMatch = mapped.match(/^([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
       if (hexMatch) {
         const hi = Number.parseInt(hexMatch[1], 16);
@@ -149,7 +149,6 @@ export function isSafePublicUrl(rawUrl: string): boolean {
       return false;
     }
 
-    // Block integer/hex IPv4 hostnames that bypass dotted-quad checks
     if (/^(0x[0-9a-f]+|\d+)$/i.test(host)) {
       return false;
     }
@@ -293,7 +292,7 @@ export function getGeminiErrorMessage(err: unknown): { status: number; message: 
   if (/API_KEY_INVALID|API key not valid|400.*key/i.test(raw)) {
     return {
       status: 400,
-      message: 'Gemini API 密钥无效，请在 Cloudflare Pages 环境变量中检查 GEMINI_API_KEY 配置。',
+      message: 'Gemini API 密钥无效，请在 Cloudflare Worker 环境变量中检查 GEMINI_API_KEY 配置。',
     };
   }
   if (/PERMISSION_DENIED|403/i.test(raw)) {
